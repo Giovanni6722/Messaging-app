@@ -23,7 +23,8 @@ import java.util.ResourceBundle;
 
 import static java.lang.Thread.sleep;
 
-public class MainController implements Initializable {
+public class
+MainController implements Initializable {
     @FXML
     private ComboBox dropdownPort;
 
@@ -228,6 +229,34 @@ public class MainController implements Initializable {
     private void updateTextClient(String message) {
         // Run on the UI thread
         javafx.application.Platform.runLater(() -> lb122.setText(message + "\n"));
+    }
+
+    @FXML
+    void startChatServer(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("server-view.fxml"));
+            Parent root = loader.load();
+            Stage stage = new Stage();
+            stage.setTitle("Server (User 2)");
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            resultArea.appendText("Failed to open server view: " + e.getMessage() + "\n");
+        }
+    }
+
+    @FXML
+    void startChatClient(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("client-view.fxml"));
+            Parent root = loader.load();
+            Stage stage = new Stage();
+            stage.setTitle("Client (User 1)");
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            resultArea.appendText("Failed to open client view: " + e.getMessage() + "\n");
+        }
     }
 
 }
